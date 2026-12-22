@@ -222,7 +222,7 @@ export default function CourseListPage() {
                 <p className="course-desc">{course.description}</p>
 
                 <div className="course-card-footer">
-                  <Link to={`/courses/${course.id}`} className="btn btn-primary btn-full">
+                  <Link to={`/courses/${course.id}`} className="btn btn-primary btn-sm">
                     View Details
                   </Link>
                 </div>
