@@ -1,8 +1,17 @@
 {
   "name": "nebula-lms-project",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./frontend/dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nebula-lms-db",
+      "database_id": "3ee720b9-74d3-45fe-8d69-d3830cce16dd"
+    }
+  ]
 }
