@@ -42,7 +42,7 @@ public class CourseService {
     public PagedCourseResponse getCourses(String search, BigDecimal maxPrice, Integer maxDuration, int page, int size) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 50);
-        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "id"));
 
         String normalizedSearch = (search != null && !search.isBlank()) ? search.trim() : null;
         Page<Course> coursePage = courseRepository.searchCourses(normalizedSearch, maxPrice, maxDuration, pageable);

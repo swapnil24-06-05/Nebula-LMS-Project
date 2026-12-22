@@ -127,7 +127,7 @@ export default {
         const totalPages = Math.ceil(totalElements / size);
 
         const rowsRes = await env.DB.prepare(
-          `SELECT * FROM courses ${whereClause} ORDER BY id ASC LIMIT ? OFFSET ?`
+          `SELECT * FROM courses ${whereClause} ORDER BY id DESC LIMIT ? OFFSET ?`
         )
           .bind(...bindings, size, page * size)
           .all();
