@@ -32,6 +32,7 @@ export default function CourseListPage() {
   const [formData, setFormData] = useState(INITIAL_COURSE_FORM);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState('');
+  const [createSuccess, setCreateSuccess] = useState('');
 
   const loadCourses = useCallback(async () => {
     setLoading(true);
@@ -86,6 +87,7 @@ export default function CourseListPage() {
       });
       setFormData(INITIAL_COURSE_FORM);
       setShowCreateModal(false);
+      setCreateSuccess(`Course "${formData.title}" created successfully.`);
       setPage(0);
       loadCourses();
     } catch (err) {
@@ -168,6 +170,12 @@ export default function CourseListPage() {
           </button>
         )}
       </form>
+
+      {createSuccess && (
+        <div className="alert alert-success" role="status">
+          <span>{createSuccess}</span>
+        </div>
+      )}
 
       {loading && <LoadingState message="Loading courses..." />}
 

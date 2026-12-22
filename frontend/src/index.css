@@ -1,20 +1,23 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #f3f5f8;
   --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef2ff;
-  --success-bg: #ecfdf5;
-  --success-text: #065f46;
-  --success-border: #a7f3d0;
-  --error-bg: #fef2f2;
-  --error-text: #991b1b;
-  --error-border: #fecaca;
-  --radius: 12px;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --surface-subtle: #f8fafc;
+  --text: #162235;
+  --text-muted: #526277;
+  --border: #d9e1eb;
+  --primary: #1b365d;
+  --primary-hover: #122643;
+  --primary-soft: #e9eff7;
+  --accent: #2c5282;
+  --success-bg: #edf7f1;
+  --success-text: #14532d;
+  --success-border: #bbf7d0;
+  --error-bg: #fdf2f2;
+  --error-text: #881313;
+  --error-border: #f5c6c6;
+  --radius: 10px;
+  --shadow: 0 2px 6px rgba(22, 34, 53, 0.06), 0 1px 2px rgba(22, 34, 53, 0.04);
+  --shadow-hover: 0 10px 24px rgba(22, 34, 53, 0.1);
 }
 
 * {
@@ -23,10 +26,11 @@
 
 body {
   margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -34,19 +38,28 @@ a {
   text-decoration: none;
 }
 
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 /* Navbar */
 .navbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--primary);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   position: sticky;
   top: 0;
   z-index: 20;
+  box-shadow: 0 2px 8px rgba(18, 38, 67, 0.15);
 }
 
 .navbar-inner {
@@ -63,64 +76,69 @@ a {
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--primary);
+  letter-spacing: 0.01em;
+  color: #ffffff;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-weight: 500;
-  color: var(--text-muted);
+  font-size: 0.93rem;
+  color: rgba(255, 255, 255, 0.8);
   transition: background 0.15s, color 0.15s;
 }
 
 .nav-link:hover {
-  background: var(--bg);
-  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .nav-link.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .student-switcher {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .student-switcher input {
   width: 56px;
   padding: 4px 6px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.875rem;
-  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--text);
 }
 
 /* Main & Page */
 .main-content {
-  padding-top: 28px;
-  padding-bottom: 48px;
+  padding-top: 32px;
+  padding-bottom: 56px;
 }
 
 .page-header {
@@ -135,6 +153,9 @@ a {
 .page-header h1 {
   margin: 0 0 4px;
   font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
@@ -149,6 +170,11 @@ a {
   gap: 10px;
   margin-bottom: 24px;
   flex-wrap: wrap;
+  background: var(--surface);
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .search-input-wrap {
@@ -167,20 +193,22 @@ a {
 
 .search-input-wrap input {
   width: 100%;
-  padding: 10px 12px 10px 38px;
+  padding: 9px 12px 9px 38px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background: var(--surface);
+  border-radius: 7px;
+  font-size: 0.93rem;
+  background: var(--surface-subtle);
+  color: var(--text);
 }
 
 .filter-input {
-  width: 140px;
-  padding: 10px 12px;
+  width: 145px;
+  padding: 9px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  background: var(--surface);
+  border-radius: 7px;
+  font-size: 0.93rem;
+  background: var(--surface-subtle);
+  color: var(--text);
 }
 
 /* Buttons */
@@ -190,12 +218,16 @@ a {
   justify-content: center;
   gap: 6px;
   padding: 9px 16px;
-  border-radius: 8px;
-  font-size: 0.92rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn:disabled {
@@ -219,7 +251,8 @@ a {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--bg);
+  background: var(--surface-subtle);
+  border-color: #bcc8d6;
 }
 
 .btn-danger-outline {
@@ -238,13 +271,13 @@ a {
 
 .btn-lg {
   padding: 11px 22px;
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 /* Course Grid & Cards */
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 20px;
 }
 
@@ -252,17 +285,18 @@ a {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 22px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .course-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-hover);
+  border-color: #c2cedc;
 }
 
 .course-card-top {
@@ -277,7 +311,7 @@ a {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -285,17 +319,21 @@ a {
 .badge-price {
   background: var(--primary-soft);
   color: var(--primary);
+  border: 1px solid #d5e0ee;
 }
 
 .badge-duration {
-  background: #f1f5f9;
+  background: var(--surface-subtle);
   color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 
 .course-title {
   margin: 4px 0 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
+  font-weight: 700;
   line-height: 1.35;
+  color: var(--text);
 }
 
 .course-instructor,
@@ -310,7 +348,7 @@ a {
 
 .course-desc {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   color: var(--text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -320,7 +358,9 @@ a {
 }
 
 .course-card-footer {
-  margin-top: 8px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f6;
 }
 
 .card-actions-row {
@@ -337,7 +377,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: 32px;
   flex-wrap: wrap;
 }
@@ -350,12 +390,17 @@ a {
 .page-btn {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid var(--border);
   background: var(--surface);
   cursor: pointer;
   font-weight: 600;
   color: var(--text);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.page-btn:hover:not(.active) {
+  background: var(--surface-subtle);
 }
 
 .page-btn.active {
@@ -370,7 +415,8 @@ a {
   align-items: center;
   gap: 6px;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.92rem;
   margin-bottom: 18px;
 }
 
@@ -382,19 +428,20 @@ a {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 32px;
   box-shadow: var(--shadow);
 }
 
 .details-badges {
   display: flex;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .details-header h1 {
   margin: 0 0 12px;
   font-size: 1.85rem;
+  color: var(--text);
 }
 
 .details-meta {
@@ -414,12 +461,13 @@ a {
 }
 
 .details-body {
-  padding: 20px 0;
+  padding: 22px 0;
 }
 
 .details-body h3 {
   margin: 0 0 8px;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--text);
 }
 
 .details-description {
@@ -443,7 +491,7 @@ a {
   padding: 12px 16px;
   border-radius: 8px;
   margin: 12px 0;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
 }
 
 .alert-success {
@@ -473,6 +521,7 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  box-shadow: var(--shadow);
 }
 
 .state-icon.loading {
@@ -511,7 +560,7 @@ a {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(18, 38, 67, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -522,10 +571,11 @@ a {
 .modal {
   background: var(--surface);
   border-radius: var(--radius);
+  border: 1px solid var(--border);
   width: 100%;
   max-width: 500px;
   padding: 24px;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 20px 44px rgba(18, 38, 67, 0.24);
 }
 
 .modal-header {
@@ -559,16 +609,17 @@ a {
   flex-direction: column;
   gap: 6px;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .modal-form input,
 .modal-form textarea {
   padding: 9px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
   font-size: 0.95rem;
   font-family: inherit;
+  background: var(--surface-subtle);
 }
 
 .form-row {
@@ -581,15 +632,17 @@ a {
   display: flex;
   align-items: center;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 7px;
   padding-left: 10px;
   color: var(--text-muted);
+  background: var(--surface-subtle);
 }
 
 .input-with-icon input {
   border: none;
   width: 100%;
   outline: none;
+  background: transparent;
 }
 
 .modal-actions {
