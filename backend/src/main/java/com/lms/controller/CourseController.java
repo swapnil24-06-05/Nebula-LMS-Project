@@ -57,7 +57,7 @@ public class CourseController {
             @Parameter(description = "Zero-based page index")
             @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Page size (1 to 50)")
-            @RequestParam(defaultValue = "6") int size
+            @RequestParam(defaultValue = "9") int size
     ) {
         return ResponseEntity.ok(courseService.getCourses(search, maxPrice, maxDuration, page, size));
     }

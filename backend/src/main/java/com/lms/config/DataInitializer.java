@@ -86,6 +86,69 @@ public class DataInitializer implements CommandLineRunner {
                         "Vikram Patel",
                         20,
                         new BigDecimal("3999.00")
+                ),
+                new Course(
+                        "Cloud Computing with AWS and Serverless",
+                        "Deploy scalable applications using EC2, S3, Lambda, API Gateway, and cloud-native security best practices.",
+                        "Siddharth Verma",
+                        18,
+                        new BigDecimal("2799.00")
+                ),
+                new Course(
+                        "Java Testing with JUnit 5 and Mockito",
+                        "Write reliable unit and integration tests for Spring Boot services, controllers, and repositories.",
+                        "Neha Kapoor",
+                        10,
+                        new BigDecimal("1599.00")
+                ),
+                new Course(
+                        "Microservices Observability and Monitoring",
+                        "Implement structured logging, distributed tracing, Prometheus metrics, and Grafana dashboards.",
+                        "David Chen",
+                        14,
+                        new BigDecimal("2299.00")
+                ),
+                new Course(
+                        "GraphQL API Development with Spring Boot",
+                        "Design strongly typed schemas, queries, mutations, and data fetchers with Spring for GraphQL.",
+                        "Dr. Ananya Sharma",
+                        12,
+                        new BigDecimal("1899.00")
+                ),
+                new Course(
+                        "Python for Data Analytics and Automation",
+                        "Analyze datasets, automate repetitive workflows, and build clean reporting scripts with Python and Pandas.",
+                        "Priya Nair",
+                        22,
+                        new BigDecimal("2499.00")
+                ),
+                new Course(
+                        "Web Performance and Accessibility Essentials",
+                        "Optimize Core Web Vitals, bundle sizes, keyboard navigation, and WCAG accessibility in modern React apps.",
+                        "Marcus Vance",
+                        9,
+                        new BigDecimal("1199.00")
+                ),
+                new Course(
+                        "Apache Kafka Event-Driven Architecture",
+                        "Build resilient asynchronous systems with Kafka producers, consumers, topics, partitions, and consumer groups.",
+                        "Vikram Patel",
+                        16,
+                        new BigDecimal("3199.00")
+                ),
+                new Course(
+                        "Linux Command Line and Shell Scripting",
+                        "Master file permissions, process management, networking tools, and Bash automation for developers.",
+                        "Rohan Kulkarni",
+                        11,
+                        new BigDecimal("999.00")
+                ),
+                new Course(
+                        "Agile Software Engineering and Clean Code",
+                        "Apply SOLID principles, refactoring patterns, code reviews, and iterative delivery in engineering teams.",
+                        "Elena Rostova",
+                        8,
+                        new BigDecimal("0.00")
                 )
         );
 

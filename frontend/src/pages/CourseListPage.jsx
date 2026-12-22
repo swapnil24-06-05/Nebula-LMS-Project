@@ -43,7 +43,7 @@ export default function CourseListPage() {
         maxPrice,
         maxDuration,
         page,
-        size: 6,
+        size: 9,
       });
       setCourses(data.content || []);
       setTotalPages(data.totalPages || 0);
