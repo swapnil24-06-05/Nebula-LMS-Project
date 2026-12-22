@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, Trash2, UserCheck } from 'lucide-react';
 import { fetchStudentEnrollments, unenrollFromCourse } from '../api/enrollmentApi';
-import { getApiErrorMessage } from '../api/apiClient';
+import { formatPriceINR, getApiErrorMessage } from '../api/apiClient';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 
 export default function MyEnrollmentsPage({ studentId }) {
@@ -86,7 +86,7 @@ export default function MyEnrollmentsPage({ studentId }) {
             <article key={enrollmentId} className="course-card">
               <div className="course-card-top">
                 <span className="badge badge-price">
-                  {Number(course.price) === 0 ? 'Free' : `$${Number(course.price).toFixed(2)}`}
+                  {formatPriceINR(course.price)}
                 </span>
                 <span className="badge badge-duration">
                   <Clock size={14} />

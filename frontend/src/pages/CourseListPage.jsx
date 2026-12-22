@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, DollarSign, Plus, Search, UserCheck, X } from 'lucide-react';
+import { Clock, IndianRupee, Plus, Search, UserCheck, X } from 'lucide-react';
 import { createCourse, fetchCourses } from '../api/courseApi';
-import { getApiErrorMessage } from '../api/apiClient';
+import { formatPriceINR, getApiErrorMessage } from '../api/apiClient';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 
 const INITIAL_COURSE_FORM = {
@@ -137,7 +137,7 @@ export default function CourseListPage() {
           type="number"
           min="0"
           step="0.01"
-          placeholder="Max price ($)"
+          placeholder="Max price (₹)"
           className="filter-input"
           value={maxPrice}
           onChange={(e) => {
@@ -206,7 +206,7 @@ export default function CourseListPage() {
               <article key={course.id} className="course-card">
                 <div className="course-card-top">
                   <span className="badge badge-price">
-                    {Number(course.price) === 0 ? 'Free' : `$${Number(course.price).toFixed(2)}`}
+                    {formatPriceINR(course.price)}
                   </span>
                   <span className="badge badge-duration">
                     <Clock size={14} />
@@ -321,9 +321,9 @@ export default function CourseListPage() {
                 </label>
 
                 <label>
-                  Price ($) *
+                  Price (₹) *
                   <div className="input-with-icon">
-                    <DollarSign size={15} />
+                    <IndianRupee size={15} />
                     <input
                       type="number"
                       min="0"
@@ -331,7 +331,7 @@ export default function CourseListPage() {
                       required
                       value={formData.price}
                       onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                      placeholder="49.99"
+                      placeholder="2499.00"
                     />
                   </div>
                 </label>

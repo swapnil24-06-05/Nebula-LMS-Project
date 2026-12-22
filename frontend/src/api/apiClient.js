@@ -25,4 +25,13 @@ export function getApiErrorMessage(error, fallback = 'Something went wrong. Plea
   return fallback;
 }
 
+export function formatPriceINR(price) {
+  const amount = Number(price || 0);
+  if (amount === 0) return 'Free';
+  return `₹${amount.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 export default apiClient;

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Calendar, CheckCircle2, Clock, DollarSign, UserCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Calendar, CheckCircle2, Clock, IndianRupee, UserCheck } from 'lucide-react';
 import { fetchCourseById } from '../api/courseApi';
 import { enrollInCourse } from '../api/enrollmentApi';
-import { getApiErrorMessage } from '../api/apiClient';
+import { formatPriceINR, getApiErrorMessage } from '../api/apiClient';
 import { ErrorState, LoadingState } from '../components/StateViews';
 
 export default function CourseDetailsPage({ studentId }) {
@@ -66,8 +66,17 @@ export default function CourseDetailsPage({ studentId }) {
           <div className="details-header">
             <div className="details-badges">
               <span className="badge badge-price">
-                <DollarSign size={14} />
-                {Number(course.price) === 0 ? 'Free' : Number(course.price).toFixed(2)}
+                {Number(course.price) === 0 ? (
+                  'Free'
+                ) : (
+                  <>
+                    <IndianRupee size={14} />
+                    {Number(course.price).toLocaleString('en-IN', {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                  </>
+                )}
               </span>
               <span className="badge badge-duration">
                 <Clock size={14} />
