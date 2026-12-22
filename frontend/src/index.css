@@ -1,23 +1,24 @@
 :root {
-  --bg: #f3f5f8;
+  --bg: #f6f4ef;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --text: #162235;
-  --text-muted: #526277;
-  --border: #d9e1eb;
-  --primary: #1b365d;
-  --primary-hover: #122643;
-  --primary-soft: #e9eff7;
-  --accent: #2c5282;
-  --success-bg: #edf7f1;
-  --success-text: #14532d;
-  --success-border: #bbf7d0;
-  --error-bg: #fdf2f2;
-  --error-text: #881313;
-  --error-border: #f5c6c6;
+  --surface-subtle: #f2efe9;
+  --surface-pill: #ebe6dc;
+  --text: #2e302a;
+  --text-muted: #66685f;
+  --border: #e2ddd3;
+  --primary: #3f423a;
+  --primary-hover: #2c2e28;
+  --primary-soft: #ebe6dc;
+  --accent: #8c6432;
+  --success-bg: #eef4ec;
+  --success-text: #27472a;
+  --success-border: #c6dac2;
+  --error-bg: #f9eded;
+  --error-text: #7c2424;
+  --error-border: #e6c3c3;
   --radius: 10px;
-  --shadow: 0 2px 6px rgba(22, 34, 53, 0.06), 0 1px 2px rgba(22, 34, 53, 0.04);
-  --shadow-hover: 0 10px 24px rgba(22, 34, 53, 0.1);
+  --shadow: 0 2px 8px rgba(46, 48, 42, 0.05), 0 1px 2px rgba(46, 48, 42, 0.04);
+  --shadow-hover: 0 10px 24px rgba(46, 48, 42, 0.1);
 }
 
 * {
@@ -51,15 +52,16 @@ button:focus-visible {
   padding: 0 24px;
 }
 
-/* Navbar */
+/* Navbar — warm cream-linen header with dark charcoal-olive top strip */
 .navbar {
-  background: var(--primary);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-top: 6px solid var(--primary);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 20;
-  box-shadow: 0 2px 8px rgba(18, 38, 67, 0.15);
+  box-shadow: 0 2px 8px rgba(46, 48, 42, 0.06);
 }
 
 .navbar-inner {
@@ -67,7 +69,7 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 64px;
+  min-height: 66px;
   flex-wrap: wrap;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -77,16 +79,17 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   letter-spacing: 0.01em;
-  color: #ffffff;
+  color: var(--primary);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .nav-link {
@@ -94,44 +97,47 @@ button:focus-visible {
   align-items: center;
   gap: 7px;
   padding: 8px 14px;
-  border-radius: 7px;
-  font-weight: 500;
-  font-size: 0.93rem;
-  color: rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
   transition: background 0.15s, color 0.15s;
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: var(--surface-pill);
+  color: var(--primary);
 }
 
 .nav-link.active {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--primary);
   color: #ffffff;
-  font-weight: 600;
 }
 
 .student-switcher {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--surface);
+  border: 1px solid var(--border);
   padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .student-switcher input {
-  width: 56px;
-  padding: 4px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 5px;
-  font-size: 0.85rem;
+  width: 52px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.84rem;
   font-weight: 600;
-  background: #ffffff;
+  background: var(--surface-subtle);
   color: var(--text);
 }
 
@@ -152,8 +158,9 @@ button:focus-visible {
 
 .page-header h1 {
   margin: 0 0 4px;
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
   color: var(--text);
   letter-spacing: -0.01em;
 }
@@ -197,17 +204,17 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: 7px;
   font-size: 0.93rem;
-  background: var(--surface-subtle);
+  background: var(--bg);
   color: var(--text);
 }
 
 .filter-input {
-  width: 145px;
+  width: 150px;
   padding: 9px 12px;
   border: 1px solid var(--border);
   border-radius: 7px;
   font-size: 0.93rem;
-  background: var(--surface-subtle);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -217,10 +224,11 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 16px;
-  border-radius: 7px;
-  font-size: 0.9rem;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
@@ -245,14 +253,13 @@ button:focus-visible {
 }
 
 .btn-secondary {
-  background: var(--surface);
+  background: var(--surface-pill);
   color: var(--text);
   border-color: var(--border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--surface-subtle);
-  border-color: #bcc8d6;
+  background: #e2dccf;
 }
 
 .btn-danger-outline {
@@ -270,8 +277,8 @@ button:focus-visible {
 }
 
 .btn-lg {
-  padding: 11px 22px;
-  font-size: 0.98rem;
+  padding: 11px 24px;
+  font-size: 0.95rem;
 }
 
 /* Course Grid & Cards */
@@ -296,7 +303,7 @@ button:focus-visible {
 .course-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
-  border-color: #c2cedc;
+  border-color: #cbc4b6;
 }
 
 .course-card-top {
@@ -310,8 +317,8 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -319,11 +326,11 @@ button:focus-visible {
 .badge-price {
   background: var(--primary-soft);
   color: var(--primary);
-  border: 1px solid #d5e0ee;
+  border: 1px solid var(--border);
 }
 
 .badge-duration {
-  background: var(--surface-subtle);
+  background: var(--bg);
   color: var(--text-muted);
   border: 1px solid var(--border);
 }
@@ -359,8 +366,8 @@ button:focus-visible {
 
 .course-card-footer {
   margin-top: 10px;
-  padding-top: 12px;
-  border-top: 1px solid #eef2f6;
+  padding-top: 14px;
+  border-top: 1px solid #efece4;
 }
 
 .card-actions-row {
@@ -390,7 +397,7 @@ button:focus-visible {
 .page-btn {
   width: 36px;
   height: 36px;
-  border-radius: 7px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   cursor: pointer;
@@ -400,7 +407,7 @@ button:focus-visible {
 }
 
 .page-btn:hover:not(.active) {
-  background: var(--surface-subtle);
+  background: var(--surface-pill);
 }
 
 .page-btn.active {
@@ -440,7 +447,8 @@ button:focus-visible {
 
 .details-header h1 {
   margin: 0 0 12px;
-  font-size: 1.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.9rem;
   color: var(--text);
 }
 
@@ -560,7 +568,7 @@ button:focus-visible {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(18, 38, 67, 0.55);
+  background: rgba(46, 48, 42, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -575,7 +583,7 @@ button:focus-visible {
   width: 100%;
   max-width: 500px;
   padding: 24px;
-  box-shadow: 0 20px 44px rgba(18, 38, 67, 0.24);
+  box-shadow: 0 20px 44px rgba(46, 48, 42, 0.24);
 }
 
 .modal-header {
@@ -587,7 +595,8 @@ button:focus-visible {
 
 .modal-header h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
 }
 
 .icon-btn {
@@ -619,7 +628,7 @@ button:focus-visible {
   border-radius: 7px;
   font-size: 0.95rem;
   font-family: inherit;
-  background: var(--surface-subtle);
+  background: var(--bg);
 }
 
 .form-row {
@@ -635,7 +644,7 @@ button:focus-visible {
   border-radius: 7px;
   padding-left: 10px;
   color: var(--text-muted);
-  background: var(--surface-subtle);
+  background: var(--bg);
 }
 
 .input-with-icon input {
